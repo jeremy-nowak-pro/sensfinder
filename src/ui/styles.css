@@ -140,6 +140,37 @@ h2 {
   margin-bottom: 12px !important;
 }
 
+.field select:disabled {
+  opacity: 0.5;
+}
+
+.field-note {
+  margin: 0;
+  max-width: 260px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.result-aim {
+  margin-top: 16px !important;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-aim code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.result-note {
+  margin-top: 6px !important;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .result-table {
   width: 100%;
   border-collapse: collapse;

@@ -45,3 +45,41 @@ describe("parseGames", () => {
     expect(() => parseGames(data)).toThrow(/Invalid games.json/);
   });
 });
+
+describe("parseGames — aims", () => {
+  const hipFov = { fov: 90, fovType: "horizontal", aspectRatio: 4 / 3 };
+  const aim = {
+    id: "awp-1",
+    name: "AWP — zoom 1",
+    fov: 40,
+    fovType: "horizontal",
+    aspectRatio: 4 / 3,
+    scaling: "fov_linear",
+    setting: "zoom_sensitivity_ratio",
+    source: "test",
+    verified: false,
+  };
+  const withAims = { ...valid, hipFov, aims: [aim] };
+
+  it("accepts a game with hipFov and aims", () => {
+    expect(parseGames([withAims])).toEqual([withAims]);
+  });
+
+  it.each([
+    ["aims without hipFov", [{ ...valid, aims: [aim] }]],
+    ["zero aim FOV", [{ ...withAims, aims: [{ ...aim, fov: 0 }] }]],
+    ["FOV ≥ 180", [{ ...withAims, aims: [{ ...aim, fov: 180 }] }]],
+    ["unknown fovType", [{ ...withAims, aims: [{ ...aim, fovType: "diagonal" }] }]],
+    ["unknown scaling", [{ ...withAims, aims: [{ ...aim, scaling: "magic" }] }]],
+    ["absurd aspect ratio", [{ ...withAims, hipFov: { ...hipFov, aspectRatio: 10 } }]],
+    ["fov_linear in another frame", [{ ...withAims, aims: [{ ...aim, fovType: "vertical" }] }]],
+    ["duplicate aim id", [{ ...withAims, aims: [aim, { ...aim, name: "Copy" }] }]],
+    ["missing setting", [{ ...withAims, aims: [{ ...aim, setting: "" }] }]],
+  ])("rejects %s", (_label, data) => {
+    expect(() => parseGames(data)).toThrow(/Invalid games.json/);
+  });
+
+  it("keeps ABI without aims (no reliable data)", () => {
+    expect(parseGames(gamesJson).find((g) => g.id === "abi")?.aims).toEqual([]);
+  });
+});
