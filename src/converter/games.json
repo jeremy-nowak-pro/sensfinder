@@ -6,7 +6,53 @@
     "yaw": 0.022,
     "source": "Valeur par défaut de la commande console m_yaw",
     "verified": true,
-    "aims": []
+    "hipFov": { "fov": 90, "fovType": "horizontal", "aspectRatio": 1.3333333333333333 },
+    "aims": [
+      {
+        "id": "awp-1",
+        "name": "AWP — zoom 1",
+        "fov": 40,
+        "fovType": "horizontal",
+        "aspectRatio": 1.3333333333333333,
+        "scaling": "fov_linear",
+        "setting": "zoom_sensitivity_ratio",
+        "source": "Reverse engineering communautaire (memorin.app/mechanics/mouse-sensitivity) : sens × zoom_sensitivity_ratio × FOV zoom / FOV hip, FOV 4:3 horizontal ; cohérent avec la valeur 0.818933 connue pour MDM 0 %",
+        "verified": false
+      },
+      {
+        "id": "awp-2",
+        "name": "AWP — zoom 2",
+        "fov": 10,
+        "fovType": "horizontal",
+        "aspectRatio": 1.3333333333333333,
+        "scaling": "fov_linear",
+        "setting": "zoom_sensitivity_ratio",
+        "source": "Reverse engineering communautaire (memorin.app/mechanics/mouse-sensitivity) : AWP 90 → 40 → 10",
+        "verified": false
+      },
+      {
+        "id": "ssg08-1",
+        "name": "SSG 08 — zoom 1",
+        "fov": 40,
+        "fovType": "horizontal",
+        "aspectRatio": 1.3333333333333333,
+        "scaling": "fov_linear",
+        "setting": "zoom_sensitivity_ratio",
+        "source": "Reverse engineering communautaire (memorin.app/mechanics/mouse-sensitivity) : SSG 08 90 → 40 → 15",
+        "verified": false
+      },
+      {
+        "id": "ssg08-2",
+        "name": "SSG 08 — zoom 2",
+        "fov": 15,
+        "fovType": "horizontal",
+        "aspectRatio": 1.3333333333333333,
+        "scaling": "fov_linear",
+        "setting": "zoom_sensitivity_ratio",
+        "source": "Reverse engineering communautaire (memorin.app/mechanics/mouse-sensitivity) : SSG 08 90 → 40 → 15",
+        "verified": false
+      }
+    ]
   },
   {
     "id": "abi",
