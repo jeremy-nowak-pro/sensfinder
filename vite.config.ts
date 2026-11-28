@@ -17,5 +17,7 @@ export default defineConfig({
     // WebView2 on Windows 10/11 is evergreen Chromium.
     target: "chrome120",
     sourcemap: false,
+    // Three.js alone is ~600 kB; served from disk in a desktop app, so splitting buys nothing.
+    chunkSizeWarningLimit: 1000,
   },
 });
